@@ -1,4 +1,8 @@
 # Lasso Select
+## v1.1.1
+- Changed the colour of the filled-in region
+- Removed obsolete parts of the codebase
+
 ## v1.1.0
 - Added Geode v6 and GD 2.2091 support!
 

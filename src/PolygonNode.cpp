@@ -103,10 +103,10 @@ bool PolygonNode::intersectsNode(cocos2d::CCNode* node, float angle) {
     auto parent = node->getParent();
     if (!parent) return false;
 
-    auto topLeft = rotatePoint(parent->convertToWorldSpace({ bounding.getMinX(), bounding.getMaxY() }), angle);
-    auto topRight = rotatePoint(parent->convertToWorldSpace({ bounding.getMaxX(), bounding.getMaxY() }), angle);
-    auto bottomLeft = rotatePoint(parent->convertToWorldSpace({ bounding.getMinX(), bounding.getMinY() }), angle);
-    auto bottomRight = rotatePoint(parent->convertToWorldSpace({ bounding.getMaxX(), bounding.getMinY() }), angle);
+    auto topLeft = parent->convertToWorldSpace({ bounding.getMinX(), bounding.getMaxY() });
+    auto topRight = parent->convertToWorldSpace({ bounding.getMaxX(), bounding.getMaxY() });
+    auto bottomLeft = parent->convertToWorldSpace({ bounding.getMinX(), bounding.getMinY() });
+    auto bottomRight = parent->convertToWorldSpace({ bounding.getMaxX(), bounding.getMinY() });
 
     // TODO: add initial aabb test? this is already so fast anyway....
 
@@ -121,20 +121,4 @@ bool PolygonNode::intersectsNode(cocos2d::CCNode* node, float angle) {
     }
 
     return false;
-}
-
-cocos2d::CCPoint PolygonNode::rotatePoint(cocos2d::CCPoint point, float angle) {
-    auto winSize = cocos2d::CCDirector::get()->getWinSize();
-
-    float angleRadians = CC_DEGREES_TO_RADIANS(angle);
-
-    float sinA = std::sinf(angleRadians);
-    float cosA = std::cosf(angleRadians);
-
-    point -= winSize / 2.f;
-
-    float xNew = point.x * cosA - point.y * sinA;
-    float yNew = point.x * sinA + point.y * cosA;
-
-    return cocos2d::CCPoint{ xNew, yNew } + winSize / 2.f;
 }

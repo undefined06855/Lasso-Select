@@ -23,11 +23,13 @@ endif()
 
 add_subdirectory($ENV{GEODE_SDK} ${CMAKE_CURRENT_BINARY_DIR}/geode)
 
+# TODO: move to new Clipper2 lib (but actually they removed triangulation because it sucks so maybe dont move yet...)
+# see https://github.com/PolyClipping/Clipper2/
 set(CLIPPER2_UTILS OFF)
 set(CLIPPER2_EXAMPLES OFF)
 set(CLIPPER2_TESTS OFF)
 CPMAddPackage("gh:AngusJohnson/Clipper2#642390d")
-add_subdirectory(${Clipper2_SOURCE_DIR}/CPP ${CMAKE_CURRENT_BINARY_DIR}/_deps/clipper2-build)
+add_subdirectory(${Clipper2_SOURCE_DIR}/CPP)
 target_link_libraries(${PROJECT_NAME} Clipper2)
 if (CMAKE_BUILD_TYPE STREQUAL "Debug" AND WIN32)
     target_compile_definitions(Clipper2 PRIVATE _ITERATOR_DEBUG_LEVEL=0)
