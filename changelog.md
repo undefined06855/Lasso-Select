@@ -1,4 +1,7 @@
 # Lasso Select
+## v1.1.2
+- Rebuild to fix wrong binding
+
 ## v1.1.1
 - Changed the colour of the filled-in region
 - Removed obsolete parts of the codebase
